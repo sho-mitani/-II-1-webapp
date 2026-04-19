@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#143642" />
+    <title>II-1 鋼構造キーワード訓練</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">建設部門 鋼構造およびコンクリート / II-1</p>
+        <h1>キーワード訓練</h1>
+        <p class="lead">
+          PDF の勉強法どおりに、理解できるテーマを 30〜50 問選び、問題を見てキーワードを即答する練習に寄せたアプリです。
+        </p>
+        <div class="hero-stats" id="hero-stats"></div>
+      </header>
+
+      <nav class="top-tabs" aria-label="表示切替">
+        <button class="tab is-active" data-view="select">選定</button>
+        <button class="tab" data-view="train">訓練</button>
+        <button class="tab" data-view="review">復習待ち</button>
+      </nav>
+
+      <main class="main-grid">
+        <section class="panel view is-active" id="view-select">
+          <div class="panel-head">
+            <div>
+              <h2>選定</h2>
+              <p>まずは理解できるテーマだけを選びます。30〜50 問が目安です。</p>
+            </div>
+            <div class="actions">
+              <button id="select-recommended">40問を仮選定</button>
+              <button id="clear-selection" class="ghost">選定解除</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <label class="search">
+              <span>検索</span>
+              <input id="search-input" type="search" placeholder="例: 疲労, 耐震, 架設" />
+            </label>
+            <label class="toggle">
+              <input id="selected-only-toggle" type="checkbox" />
+              <span>選定済みだけ表示</span>
+            </label>
+          </div>
+
+          <div class="selection-summary" id="selection-summary"></div>
+          <div class="question-list" id="question-list"></div>
+        </section>
+
+        <section class="panel view" id="view-train">
+          <div class="panel-head">
+            <div>
+              <h2>訓練</h2>
+              <p>問題を見て思い出してから開きます。暗記ではなく想起訓練です。</p>
+            </div>
+          </div>
+
+          <div class="toolbar train-toolbar">
+            <label>
+              <span>出題範囲</span>
+              <select id="deck-scope">
+                <option value="selected">選定済み</option>
+                <option value="review">復習待ち優先</option>
+                <option value="all">全100問</option>
+              </select>
+            </label>
+            <label>
+              <span>並び</span>
+              <select id="deck-order">
+                <option value="random">ランダム</option>
+                <option value="weak">あやしい順</option>
+                <option value="sequential">番号順</option>
+              </select>
+            </label>
+            <button id="reshuffle" class="ghost">出題を組み直す</button>
+          </div>
+
+          <div class="session-meta" id="session-meta"></div>
+
+          <article class="flashcard" id="flashcard">
+            <div class="card-head">
+              <span class="card-no" id="card-no">No. --</span>
+              <span class="card-status" id="card-status">準備中</span>
+            </div>
+            <div class="card-block">
+              <h3>問題</h3>
+              <p id="card-question">選定済みテーマがあれば、すぐに訓練を始められます。</p>
+            </div>
+            <div class="card-block answer-block" id="answer-block" hidden>
+              <h3>キーワード</h3>
+              <ul id="card-keywords"></ul>
+            </div>
+            <div class="flash-actions">
+              <button id="reveal-answer" class="primary">答えを開く</button>
+              <button id="mark-good" class="success" disabled>思い出せた</button>
+              <button id="mark-again" class="warn" disabled>あやしい</button>
+              <button id="next-card" class="ghost">次へ</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel view" id="view-review">
+          <div class="panel-head">
+            <div>
+              <h2>復習待ち</h2>
+              <p>「あやしい」にした問題を先に回せます。</p>
+            </div>
+          </div>
+          <div class="review-list" id="review-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
